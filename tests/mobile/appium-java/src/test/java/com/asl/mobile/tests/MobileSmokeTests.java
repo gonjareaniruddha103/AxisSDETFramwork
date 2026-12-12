@@ -8,6 +8,7 @@ import org.testng.annotations.Test;
 import java.time.Duration;
 import java.util.List;
 
+
 public class MobileSmokeTests extends BaseMobileTest {
     @Test public void appLaunchesAndShowsLandingScreen() {
         Assert.assertTrue(new HomePage(driver).landingMarker().isDisplayed(), "Landing screen should be visible");
