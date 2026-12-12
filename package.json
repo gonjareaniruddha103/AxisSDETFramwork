@@ -1,0 +1,25 @@
+{
+  "name": "asl-sdet-playwright-framework",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ASL SDET assessment automation framework using JavaScript and Playwright",
+  "scripts": {
+    "test": "playwright test",
+    "test:web": "playwright test tests/web",
+    "test:api": "playwright test tests/api",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "allure-playwright": "^3.3.0",
+    "allure-commandline": "^2.34.1",
+    "dotenv": "^16.4.7"
+  },
+  "dependencies": {
+    "nodemailer": "^6.10.1"
+  }
+}

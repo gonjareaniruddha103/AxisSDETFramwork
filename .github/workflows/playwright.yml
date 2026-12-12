@@ -1,0 +1,41 @@
+name: ASL Playwright Automation
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+  pull_request:
+jobs:
+  test:
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Run web and API tests
+        run: npx playwright test
+        env:
+          BASE_URL: https://www.saucedemo.com/
+          API_BASE_URL: https://jsonplaceholder.typicode.com
+      - name: Send optional email summary
+        if: always()
+        run: node scripts/send-report.js
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          REPORT_EMAIL_TO: ${{ secrets.REPORT_EMAIL_TO }}
+          TEST_STATUS: ${{ job.status }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report-and-results
+          path: |
+            playwright-report/
+            test-results/
+            allure-results/
