@@ -1,14 +1,16 @@
+
 class LoginPage {
   constructor(page) {
     this.page = page;
-    this.username = page.getByTestId('username');
-    this.password = page.getByTestId('password');
-    this.loginButton = page.getByTestId('login-button');
-    this.error = page.getByTestId('error');
+
+    this.username = page.locator('#user-name');
+    this.password = page.locator('#password');
+    this.loginButton = page.locator('#login-button');
+    this.error = page.locator('[data-test="error"]');
   }
 
   async open() {
-    await this.page.goto('/');
+    await this.page.goto('https://www.saucedemo.com/');
   }
 
   async login(username, password) {
